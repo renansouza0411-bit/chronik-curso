@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doodle de História — o método Chronik</title>
+<meta name="description" content="Aprenda a fazer vídeos de curiosidade histórica no estilo doodle, do jeito que o canal Chronik faz. Feito só com o Claude: o Claude escreve, o Claude Code monta. 3 aulas curtas, custos reais, sem promessa de ganhos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#120d09; --bg-2:#1b140f; --bg-3:#261c15; --line:#ffffff14; --line-2:#ffffff26;
+  --tx:#f6ecd6; --tx-2:#cbb999; --mut:#93806a;
+  --y:#ffc430; --y-d:#c48c14; --neon:#e0463a; --cool:#8fb39a; --ink:#120c08; --khaki:#d6be8c; --paper:#efe2c4;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif; --serif:"Instrument Serif",Georgia,serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--tx);font-family:var(--display);font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--y);color:#000;padding:10px 14px;border-radius:8px;z-index:100}.skip:focus{left:8px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--mut)}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(36px,5.6vw,72px)}
+p{text-wrap:pretty}
+.sec{padding:clamp(90px,14vh,150px) 0;position:relative}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- NAV timeline ---------- */
+.tl{position:fixed;top:0;left:0;right:0;z-index:50;padding:12px 20px;display:flex;align-items:center;gap:18px;background:#120d09cc;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.03em;text-decoration:none}
+.logo b{color:var(--y)}
+.track{position:relative;flex:1;height:30px}
+.track .rail,.track .fill{position:absolute;left:0;top:13px;height:4px;border-radius:4px}
+.track .rail{right:0;background:var(--line-2)}
+.track .fill{background:var(--y);width:0}
+.mk{position:absolute;top:8px;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--tx-2);transition:transform .2s var(--ease),background .2s,border-color .2s}
+.mk.on{background:var(--y);border-color:var(--y)}
+.mk:hover,.mk:focus-visible{transform:translateX(-50%) scale(1.4)}
+.mk span{position:absolute;top:20px;left:50%;transform:translate(-50%,-4px);font-size:12px;font-weight:600;white-space:nowrap;opacity:0;transition:.2s;pointer-events:none}
+.mk:hover span,.mk:focus-visible span{opacity:1;transform:translate(-50%,0)}
+.tc{font-size:13px;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:720px){.tc,.tl .btn{display:none}}
+
+/* ---------- Buttons ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:15px 26px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;background:var(--y);color:#120f02;overflow:hidden;isolation:isolate;transition:transform .35s var(--ease),box-shadow .3s;will-change:transform}
+.btn:before{content:"";position:absolute;inset:0;background:#fff;transform:translateY(101%);transition:transform .45s var(--ease);z-index:-1}
+.btn:hover:before,.btn:focus-visible:before{transform:none}
+.btn:hover{box-shadow:0 12px 40px -10px #ffc43088}
+.btn:active{transform:scale(.96)!important}
+.btn .ar{transition:transform .3s var(--ease)}.btn:hover .ar{transform:translateX(5px)}
+.btn.ghost{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.btn.ghost:before{background:var(--bg-3)}
+.btn.sm{min-height:40px;padding:9px 16px;font-size:14px}
+.ripple{position:absolute;border-radius:50%;background:#ffffff66;transform:scale(0);animation:rip .6s ease-out;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+
+/* ---------- Chronik (mascote em CSS) ---------- */
+.jun{position:relative;width:var(--s,200px);aspect-ratio:3/4;cursor:pointer;transition:filter .5s;--lw:max(2px,calc(var(--s,200px)/55))}
+.jun .head{position:absolute;left:17%;top:9%;width:66%;aspect-ratio:1;border-radius:50%;background:#fbf8f0;z-index:2;box-shadow:0 0 0 var(--lw) var(--ink)}
+.jun .tope{position:absolute;left:20%;top:-1%;width:52%;height:24%;background:var(--ink);clip-path:polygon(0 0,100% 0,88% 100%,66% 45%,46% 100%,26% 45%,8% 90%)}
+.jun .hat{position:absolute;left:0;top:5%;width:100%;height:12%;z-index:3;background:var(--khaki);border-radius:50%;box-shadow:0 0 0 var(--lw) var(--ink)}
+.jun .hat:before{content:"";position:absolute;left:23%;bottom:45%;width:54%;height:190%;background:var(--khaki);border-radius:50% 50% 12% 12%/70% 70% 12% 12%;box-shadow:0 0 0 var(--lw) var(--ink)}
+.jun .hat:after{content:"";position:absolute;left:23%;bottom:45%;width:54%;height:40%;background:#7a4a26}
+.jun .eye{position:absolute;top:42%;width:15%;height:22%;background:var(--ink);border-radius:50%;overflow:hidden;transition:height .18s,top .18s,border-radius .2s}
+.jun .eye.l{left:27%}.jun .eye.r{right:27%}
+.jun .pupil{position:absolute;left:22%;top:16%;width:38%;height:30%;border-radius:50%;background:#fff;transition:transform .12s linear,opacity .2s}
+.jun .head:after{content:"";position:absolute;left:38%;top:70%;width:24%;height:10%;border-bottom:var(--lw) solid var(--ink);border-radius:0 0 50% 50%}
+.jun .scarf{position:absolute;left:34%;top:63%;width:32%;height:11%;background:var(--neon);clip-path:polygon(0 0,100% 0,50% 100%);z-index:3}
+.jun .body{position:absolute;left:8%;bottom:0;width:84%;height:48%;background:var(--khaki);border-radius:42% 42% 10% 10%/40% 40% 8% 8%;box-shadow:0 0 0 var(--lw) var(--ink)}
+.jun .body:before{content:"";position:absolute;left:-12%;top:18%;width:22%;height:60%;background:#7a4a26;border-radius:30%;box-shadow:0 0 0 var(--lw) var(--ink);z-index:-1}
+.jun .body:after{content:"";position:absolute;right:20%;top:38%;width:20%;height:18%;border:var(--lw) solid var(--ink);border-radius:4px}
+.jun.blink .eye{height:3%;top:52%}
+.jun.happy .eye{height:10%;top:46%;border-radius:50% 50% 0 0}.jun.happy .pupil{opacity:0}
+.jun.wow .eye{height:28%;top:38%}
+.jun.sus .eye{height:9%;top:48%}
+.jun.sad .eye{height:18%;top:46%}.jun.sad .eye.l{transform:rotate(14deg)}.jun.sad .eye.r{transform:rotate(-14deg)}
+.say{position:absolute;bottom:104%;left:50%;transform:translate(-50%,8px) scale(.92);background:var(--tx);color:#111;font-weight:700;font-size:14px;line-height:1.3;padding:9px 13px;border-radius:14px;width:max-content;max-width:220px;opacity:0;transition:.3s var(--ease);pointer-events:none;z-index:5}
+.say.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.say:after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--tx)}
+
+/* ---------- HERO ---------- */
+.hero{min-height:max(100svh,660px);display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:40px;padding:110px 0 60px;position:relative;overflow:hidden}
+.spot{position:absolute;inset:-20%;background:radial-gradient(520px circle at var(--mx,70%) var(--my,45%),#ffc43014,transparent 60%),radial-gradient(800px circle at 80% 120%,#e0463a12,transparent 60%);pointer-events:none;z-index:0}
+.dust{position:absolute;inset:0;pointer-events:none;z-index:0}
+.dust i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.25}
+.hero>*:not(.spot):not(.dust){position:relative;z-index:1}
+.hero h1{font-size:clamp(48px,8.4vw,124px)}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.07em}
+.hero h1 .w>span{display:inline-block;transform:translateY(108%);transition:transform 1s var(--ease)}
+.loaded .hero h1 .w>span{transform:none}
+.hero h1 .serif{color:var(--y)}
+.lede{font-size:clamp(17px,1.8vw,21px);color:var(--tx-2);max-width:520px;margin:24px 0 32px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.hero-jun{display:grid;place-items:center;min-height:360px}
+.hero-jun .jun{--s:clamp(170px,19vw,260px)}
+.hero-jun .floor{width:70%;height:24px;border-radius:50%;background:radial-gradient(closest-side,#ffc43033,transparent);margin-top:-6px}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:96px}.hero-jun{order:-1;min-height:220px}.hero-jun .jun{--s:130px}}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* ---------- ESTÚDIO ---------- */
+.studio{display:grid;grid-template-columns:330px 1fr;gap:22px;margin-top:44px}
+@media (max-width:960px){.studio{grid-template-columns:1fr}}
+.panel{background:var(--bg-2);border:1px solid var(--line);border-radius:24px;padding:24px}
+.step{margin-bottom:26px}
+.step:last-child{margin-bottom:0}
+.step h3{font-size:15px;letter-spacing:0;font-weight:700;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.step h3 em{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--bg-3);font-size:12px;color:var(--y)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.opt label{display:flex;flex-direction:column;gap:2px;min-height:58px;padding:10px 12px;border-radius:14px;background:var(--bg-3);box-shadow:inset 0 0 0 1px var(--line);font-weight:700;font-size:14px;cursor:pointer;transition:.25s var(--ease)}
+.opt label small{font-weight:500;color:var(--mut);font-size:12px}
+.opt label:hover{box-shadow:inset 0 0 0 1px var(--line-2)}
+.opt input:checked+label{background:#ffc43014;box-shadow:inset 0 0 0 1.5px var(--y)}
+.opt input:checked+label small{color:var(--y)}
+.opt input:focus-visible+label{outline:2px solid var(--y);outline-offset:2px}
+.prem-box{background:var(--bg);border-radius:14px;padding:14px;box-shadow:inset 0 0 0 1px var(--line)}
+.prem-box p{font-family:var(--serif);font-size:22px;line-height:1.15;min-height:2.4em}
+.prem-actions{display:flex;gap:8px;margin-top:12px}
+.prem-actions .btn{flex:1}
+
+/* player */
+.player{background:#000;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.screen{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--bg-3);isolation:isolate}
+.bgsc{position:absolute;inset:0;transition:opacity .6s,filter .8s}
+.bgsc .wall{position:absolute;inset:0 0 28% 0;background:var(--w,#3a3a46)}
+.bgsc .floor{position:absolute;inset:72% 0 0 0;background:var(--f,#24232c)}
+.bgsc .prop{position:absolute;background:var(--p,#0003);border-radius:6px}
+.screen .dark{position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 60%,#e0463a40,#05030ae6);opacity:0;transition:opacity .8s;z-index:2;mix-blend-mode:normal}
+.screen.reveal .dark{opacity:1}
+.actors{position:absolute;left:0;right:0;bottom:20%;display:flex;justify-content:center;align-items:flex-end;gap:12%;z-index:3}
+.actors .jun{--s:clamp(70px,12vw,140px);transition:transform .8s var(--ease)}
+.npc{position:relative;width:clamp(60px,10vw,120px);aspect-ratio:3/4.3;transition:transform .8s var(--ease),opacity .6s}
+.npc .h{position:absolute;left:18%;top:0;width:64%;aspect-ratio:1;border-radius:50%;background:#000}
+.npc .h:before,.npc .h:after{content:"";position:absolute;top:40%;width:18%;height:22%;background:#fff;border-radius:50%;left:24%}
+.npc .h:after{left:58%}
+.npc .b{position:absolute;bottom:0;left:6%;width:88%;height:52%;background:var(--npc,#7fb3c9);border-radius:42% 42% 10% 10%/40% 40% 8% 8%}
+.screen .sub{position:absolute;left:50%;bottom:4%;background:#000b;padding:6px 12px;border-radius:10px;transform:translateX(-50%);width:min(88%,640px);text-align:center;font-weight:700;font-size:clamp(13px,1.7vw,19px);line-height:1.3;color:#fff;text-shadow:0 2px 10px #000;z-index:5;min-height:2.6em}
+.screen .act-tag{position:absolute;top:14px;left:14px;z-index:5;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:#000a;padding:6px 10px;border-radius:999px}
+.hud{position:absolute;left:14px;top:54px;z-index:5;display:flex;align-items:center;gap:8px;background:#000b;padding:6px 10px 6px 6px;border-radius:999px;font-size:12px;font-weight:700}
+.hud .g{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--hc,var(--y)) 0 var(--hv,0%),#333 0)}
+.hud .g:after{content:"";width:22px;height:22px;border-radius:50%;background:#000}
+.bigplay{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:#000a;transition:opacity .4s}
+.bigplay.hide{opacity:0;pointer-events:none}
+.bigplay span{width:84px;height:84px;border-radius:50%;background:var(--y);display:grid;place-items:center;transition:transform .3s var(--ease);box-shadow:0 0 0 0 #ffc43066;animation:pulse 2s infinite}
+.bigplay:hover span{transform:scale(1.08)}
+@keyframes pulse{70%{box-shadow:0 0 0 22px #ffc43000}100%{box-shadow:0 0 0 0 #ffc43000}}
+.controls{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--bg-2);border-top:1px solid var(--line)}
+.pp{width:40px;height:40px;border-radius:50%;background:var(--y);color:#000;display:grid;place-items:center;flex:0 0 40px}
+.scrub{position:relative;flex:1;height:56px}
+.scrub svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.scrub .base{fill:none;stroke:#ffffff22;stroke-width:2.5}
+.scrub .prog{fill:none;stroke:var(--y);stroke-width:3;stroke-linecap:round}
+.scrub .dot{position:absolute;top:0;bottom:0;width:30px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.scrub .dot i{width:10px;height:10px;border-radius:50%;background:var(--bg-2);border:2px solid #ffffff55;transition:.2s}
+.scrub .dot.on i{background:var(--y);border-color:var(--y)}
+.scrub .dot:hover i,.scrub .dot:focus-visible i{transform:scale(1.4)}
+.scrub .dot span{position:absolute;bottom:-2px;transform:translateY(100%);font-size:11px;color:var(--mut);white-space:nowrap}
+.tchip{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums;width:72px;text-align:right}
+.after{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:16px;border-top:1px solid var(--line);background:var(--bg-2)}
+.after p{font-size:14px;color:var(--tx-2);max-width:460px}
+.after p b{color:var(--y)}
+
+/* ---------- KIT ---------- */
+.kit{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:44px}
+.c3{grid-column:span 2;perspective:1000px;min-height:290px}
+.c3.w{grid-column:span 4}
+@media (max-width:900px){.c3,.c3.w{grid-column:span 6;min-height:240px}}
+.c3>button{position:relative;width:100%;height:100%;min-height:inherit;transform-style:preserve-3d;transition:transform .8s var(--ease);text-align:left}
+.c3.flip>button{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border:1px solid var(--line)}
+.face.f{background:linear-gradient(160deg,var(--bg-3),var(--bg-2))}
+.face.f:after{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--gx,50%) var(--gy,0%),#ffc4301f,transparent 60%);opacity:0;transition:opacity .3s}
+.c3:hover .face.f:after{opacity:1}
+.face.b{background:var(--y);color:#120f02;transform:rotateY(180deg)}
+.face .big{font-size:clamp(56px,7vw,96px);font-weight:800;letter-spacing:-.05em;line-height:.9;color:var(--y)}
+.face h3{font-size:22px;letter-spacing:-.02em}
+.face .hint{font-size:12px;font-weight:600;color:var(--mut)}
+.face.b .hint{color:#120f0299}
+.face.b ul{list-style:none;font-size:15px;font-weight:600}
+.face.b li{padding:7px 0;border-bottom:1px solid #120f0222}
+.face.b li:before{content:"→ "}
+
+
+
+/* ---------- etapas ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.steps button{min-height:58px;padding:8px 6px;border-radius:12px;background:var(--bg-3);box-shadow:inset 0 0 0 1px var(--line);font-size:12px;font-weight:700;color:var(--tx-2);display:flex;flex-direction:column;align-items:center;gap:2px;transition:.25s var(--ease)}
+.steps button b{font-size:18px;color:var(--mut);font-family:var(--serif);font-weight:400}
+.steps button[aria-selected="true"]{background:#ffc43014;box-shadow:inset 0 0 0 1.5px var(--y);color:var(--tx)}
+.steps button[aria-selected="true"] b{color:var(--y)}
+.steps button.done b:after{content:" ✓";font-family:var(--display);font-size:11px;color:var(--y)}
+.prompt{background:var(--bg);border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.prompt-h{display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 14px;border-bottom:1px solid var(--line);font-size:12px;font-weight:700;color:var(--mut)}
+.prompt pre{white-space:pre-wrap;font:500 13px/1.5 ui-monospace,Consolas,monospace;color:var(--tx-2);padding:14px;max-height:230px;overflow:auto}
+.prompt pre mark{background:#ffc43026;color:var(--y);border-radius:4px;padding:0 3px}
+.stage-tag{position:absolute;top:14px;right:14px;z-index:7;font-size:12px;font-weight:700;background:var(--y);color:#000;padding:6px 10px;border-radius:999px}
+.ov{position:absolute;inset:0;z-index:6;opacity:0;pointer-events:none;transition:opacity .45s var(--ease)}
+.ov.on{opacity:1;pointer-events:auto}
+.ov-doc{background:#140e0a;display:grid;place-items:center;padding:6%}
+.doc{width:100%;height:100%;background:#1d1611;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);padding:18px 22px;overflow:auto}
+.doc-h{font:600 12px ui-monospace,Consolas,monospace;color:var(--mut);margin-bottom:10px}
+#docTxt p{font-size:clamp(12px,1.3vw,15px);margin-bottom:8px;color:var(--tx-2);opacity:0;transform:translateY(6px);animation:docIn .4s var(--ease) forwards}
+#docTxt p b{color:var(--y);font-weight:700}
+@keyframes docIn{to{opacity:1;transform:none}}
+.ov-code{background:linear-gradient(90deg,#140e0af2 0 46%,transparent 46%)}
+.ov-code pre{position:absolute;left:0;top:0;bottom:0;width:46%;padding:46px 16px 16px;font:500 clamp(9px,1vw,12px)/1.55 ui-monospace,Consolas,monospace;color:#9aa4b8;white-space:pre-wrap;overflow:hidden;border-right:1px solid var(--line)}
+.ov-code pre .k{color:#ff7ab0}.ov-code pre .v{color:var(--y)}.ov-code pre .c{color:#5f6878}
+.ov-wave{background:#140e0aee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:6%}
+.wave{display:flex;align-items:center;gap:4px;height:40%;width:100%;justify-content:center}
+.wave i{width:clamp(3px,.5vw,6px);border-radius:4px;background:var(--y);height:10%;transition:height .12s}
+.wave-l{text-align:center;font-weight:700;font-size:clamp(14px,1.8vw,20px);max-width:80%;min-height:2.6em}
+.player.mode-play .controls{opacity:1;pointer-events:auto}
+.player:not(.mode-play) .controls{opacity:.35;pointer-events:none}
+.player:not(.mode-play) .bigplay,.player:not(.mode-play) .hud,.player:not(.mode-play) .act-tag,.player:not(.mode-play) .sub{display:none}
+@media (max-width:620px){.steps{grid-template-columns:1fr 1fr}.ov-code{background:#140e0aee}.ov-code pre{width:100%}}
+
+.player{align-self:start;position:sticky;top:84px}
+@media (max-width:960px){.player{position:relative;top:0}}
+.player.mode-code .actors{left:46%;gap:6%}
+.player.mode-code .bgsc{left:46%}
+.prompt pre{scrollbar-width:thin;scrollbar-color:#ffffff33 transparent}
+.prompt pre::-webkit-scrollbar{width:6px}.prompt pre::-webkit-scrollbar-thumb{background:#ffffff33;border-radius:6px}
+/* ---------- DIFERENCIAL (comparador) ---------- */
+.cmp{margin-top:40px;background:var(--bg-2);border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.cmp-tabs{display:flex;gap:6px;padding:8px;border-bottom:1px solid var(--line);overflow-x:auto}
+.cmp-tabs button{flex:1;min-width:140px;min-height:46px;padding:10px 14px;border-radius:14px;font-weight:700;font-size:14px;color:var(--tx-2);transition:.25s var(--ease)}
+.cmp-tabs button[aria-selected="true"]{background:var(--bg-3);color:var(--tx);box-shadow:inset 0 0 0 1px var(--line-2)}
+.cmp-body{display:grid;grid-template-columns:1fr 1fr;min-height:250px}
+@media (max-width:760px){.cmp-body{grid-template-columns:1fr}}
+.cmp-col{padding:28px;position:relative}
+.cmp-col+.cmp-col{border-left:1px solid var(--line)}
+@media (max-width:760px){.cmp-col+.cmp-col{border-left:0;border-top:1px solid var(--line)}}
+.cmp-col .lab{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--mut);margin-bottom:14px}
+.cmp-col.us .lab{color:var(--y)}
+.cmp-col h3{font-size:clamp(22px,2.6vw,30px);margin-bottom:10px}
+.cmp-col p{color:var(--tx-2);font-size:15px}
+.cmp-col.them h3{color:var(--tx-2);text-decoration:line-through;text-decoration-color:#e0463a99;text-decoration-thickness:2px}
+.cmp-anim{animation:cmpIn .5s var(--ease)}
+@keyframes cmpIn{from{opacity:0;transform:translateY(10px)}}
+
+/* ---------- MÓDULOS ---------- */
+.mods{margin-top:40px;display:grid;grid-template-columns:280px 1fr;gap:20px}
+@media (max-width:860px){.mods{grid-template-columns:1fr}}
+.mod-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+@media (max-width:860px){.mod-list{flex-direction:row;overflow-x:auto;padding-bottom:6px}}
+.mod-list button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;min-height:52px;padding:10px 14px;border-radius:14px;font-weight:700;font-size:15px;color:var(--tx-2);transition:.25s var(--ease);white-space:nowrap}
+.mod-list button span{font-family:var(--serif);font-size:22px;color:var(--mut);width:28px}
+.mod-list button:hover{background:var(--bg-2)}
+.mod-list button[aria-selected="true"]{background:var(--bg-2);color:var(--tx);box-shadow:inset 0 0 0 1px var(--line-2)}
+.mod-list button[aria-selected="true"] span{color:var(--y)}
+.mod-view{background:var(--bg-2);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px);position:relative;overflow:hidden;min-height:330px}
+.mod-view .num{position:absolute;right:-10px;top:-40px;font-size:220px;font-weight:800;letter-spacing:-.08em;color:#ffffff06;line-height:1;pointer-events:none}
+.mod-view h3{font-size:clamp(26px,3vw,38px);margin:8px 0 12px;max-width:560px}
+.mod-view p{color:var(--tx-2);max-width:560px}
+.mod-view ul{list-style:none;margin-top:20px;display:grid;gap:8px}
+.mod-view li{display:flex;gap:12px;align-items:center;padding:12px 14px;background:var(--bg-3);border-radius:12px;font-size:15px}
+.mod-view li b{font-variant-numeric:tabular-nums;color:var(--mut);font-weight:600;font-size:13px;margin-left:auto}
+.mod-view li:before{content:"▶";font-size:10px;color:var(--y)}
+.mod-meta{display:flex;gap:16px;margin-top:20px;font-size:13px;color:var(--mut)}
+.mod-nav{display:flex;gap:8px;margin-top:22px}
+.prog-mods{height:3px;background:var(--line);border-radius:3px;margin-top:22px;overflow:hidden}
+.prog-mods i{display:block;height:100%;background:var(--y);transition:width .5s var(--ease)}
+.mod-anim{animation:cmpIn .45s var(--ease)}
+
+/* ---------- PRA VOCÊ (checklist interativo) ---------- */
+.fit{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;margin-top:40px;align-items:start}
+@media (max-width:860px){.fit{grid-template-columns:1fr}}
+.fit-q{display:grid;gap:8px}
+.fit-q label{display:flex;gap:14px;align-items:center;min-height:56px;padding:14px 16px;border-radius:16px;background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;font-weight:600;transition:.25s var(--ease)}
+.fit-q label:hover{box-shadow:inset 0 0 0 1px var(--line-2)}
+.fit-q input{appearance:none;-webkit-appearance:none;flex:0 0 24px;height:24px;border-radius:7px;box-shadow:inset 0 0 0 1.5px var(--line-2);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.fit-q input:checked{background:var(--y);box-shadow:none}
+.fit-q input:checked:after{content:"";width:6px;height:11px;border:solid #000;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.fit-q label:has(input:checked){background:#ffc43012;box-shadow:inset 0 0 0 1px #ffc43066}
+.fit-q label.neg:has(input:checked){background:#e0463a12;box-shadow:inset 0 0 0 1px #e0463a66}
+.fit-q label.neg input:checked{background:var(--neon)}
+.fit-q .grp{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--mut);margin:14px 0 4px}
+.fit-res{position:sticky;top:90px;background:var(--bg-2);border:1px solid var(--line);border-radius:24px;padding:28px;text-align:center}
+.fit-res .jun{--s:110px;margin:0 auto 14px}
+.meter{height:10px;border-radius:10px;background:var(--bg-3);overflow:hidden;margin:16px 0 10px}
+.meter i{display:block;height:100%;width:0;background:var(--y);transition:width .6s var(--ease),background .4s}
+.fit-res h3{font-size:26px;margin-bottom:8px;min-height:1.1em}
+.fit-res p{color:var(--tx-2);font-size:15px;min-height:4.5em}
+
+/* ---------- order bump ---------- */
+.bump{margin-top:16px;display:flex;gap:16px;align-items:center;padding:20px 22px;border-radius:20px;border:1.5px dashed #ffffff33;background:var(--bg-2);cursor:pointer;transition:.3s var(--ease)}
+.bump:hover{border-color:var(--y)}
+.bump input{appearance:none;-webkit-appearance:none;flex:0 0 26px;height:26px;border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--line-2);display:grid;place-items:center;cursor:pointer}
+.bump input:checked{background:var(--y);box-shadow:none}
+.bump input:checked:after{content:"";width:7px;height:12px;border:solid #000;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.bump:has(input:checked){border-style:solid;border-color:var(--y);background:#ffc4300d}
+.bump b{display:block;font-size:17px}
+.bump small{color:var(--tx-2);font-size:14px}
+.bump .bp{margin-left:auto;font-weight:800;font-size:20px;color:var(--y);white-space:nowrap}
+.total{margin-top:14px;font-size:14px;color:var(--tx-2)}
+.total b{color:var(--tx)}
+.price .old{font-size:16px;color:var(--mut);text-decoration:line-through;margin:14px 8px 0 0;font-weight:600}
+
+/* ---------- PLANOS ---------- */
+.who{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 36px}
+.who button{min-height:46px;padding:11px 20px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line-2);font-weight:700;font-size:15px;transition:.25s var(--ease)}
+.who button[aria-pressed="true"]{background:var(--tx);color:var(--bg);box-shadow:none}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.plans{grid-template-columns:1fr}}
+.plan{position:relative;border-radius:26px;padding:32px;background:var(--bg-2);border:1px solid var(--line);transition:transform .5s var(--ease),border-color .4s,opacity .4s,box-shadow .4s}
+.plan.rec{border-color:var(--y);transform:translateY(-6px);box-shadow:0 30px 80px -40px #ffc43066}
+.plan.dim{opacity:.5}
+.badge{position:absolute;top:-12px;left:30px;background:var(--y);color:#000;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;opacity:0;transform:translateY(6px);transition:.35s var(--ease)}
+.plan.rec .badge{opacity:1;transform:none}
+.plan h3{font-size:28px}
+.why{color:var(--tx-2);min-height:3.2em;margin:8px 0 18px;font-size:15px;transition:opacity .25s}
+.price{display:flex;align-items:flex-start;gap:4px;margin-bottom:20px}
+.price .cu{font-size:18px;font-weight:700;margin-top:10px;color:var(--tx-2)}
+.price .v{font-size:72px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.price .c{font-size:20px;font-weight:700;margin-top:10px;color:var(--tx-2)}
+.plan ul{list-style:none;margin-bottom:24px}
+.plan li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;display:flex;gap:10px}
+.plan li:before{content:"";flex:0 0 18px;height:18px;margin-top:2px;border-radius:50%;background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' stroke='%23000' stroke-width='3' fill='none'/%3E%3C/svg%3E") center/12px no-repeat}
+.plan li.no{opacity:.35}.plan li.no:before{background:#ffffff22}
+.plan .btn{width:100%}
+.guar{margin-top:26px;color:var(--tx-2);font-size:15px;display:flex;gap:12px;align-items:center}
+
+/* ---------- FAQ ---------- */
+.split{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(30px,6vw,80px)}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 0;font-size:clamp(18px,2vw,22px);font-weight:700;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:0 0 26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line-2);position:relative;transition:transform .35s var(--ease),background .3s}
+.faq summary i:before,.faq summary i:after{content:"";position:absolute;left:50%;top:50%;width:11px;height:2px;background:var(--tx);transform:translate(-50%,-50%)}
+.faq summary i:after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--y)}
+.faq details[open] summary i:before,.faq details[open] summary i:after{background:#000}
+.faq details p{padding:0 0 22px;color:var(--tx-2);animation:fd .4s var(--ease)}
+@keyframes fd{from{opacity:0;transform:translateY(-6px)}}
+
+/* ---------- FINAL ---------- */
+.final{text-align:center;overflow:hidden}
+.final h2{font-size:clamp(44px,8vw,110px);max-width:960px;margin:0 auto}
+.final h2 .serif{color:var(--y)}
+.final .jun{--s:120px;margin:0 auto 26px}
+footer{color:var(--mut);font-size:13px;padding:30px 0 110px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;transform:translateY(150%);transition:transform .45s var(--ease)}
+.sticky.on{transform:none}.sticky .btn{width:100%;box-shadow:0 12px 40px #000}
+@media (max-width:720px){.sticky{display:block}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,250%);visibility:hidden;background:var(--tx);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:95;transition:transform .4s var(--ease)}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+
+@media (max-width:620px){.screen{aspect-ratio:4/5}.scrub .dot span{display:none}.screen .sub{font-size:14px}.hud{top:14px;right:14px;left:auto;bottom:auto}.controls{gap:10px}.tchip{width:auto}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}.hero h1 .w>span{transform:none}
+}
+
+/* ---------- extras Chronik ---------- */
+.bgsc{transform-origin:50% 60%}
+.bgsc .wall{background:var(--w,#e9d9b4)}
+.bgsc .prop{border:3px solid var(--ink);border-radius:10px}
+.bgsc .sun{position:absolute;width:12%;aspect-ratio:1;border-radius:50%;background:#ffb347;border:3px solid var(--ink);right:10%;top:10%}
+.actors .jun{--s:clamp(70px,12vw,140px)}
+.npc .h{background:#fbf8f0;box-shadow:0 0 0 3px var(--ink)}
+.npc .h:before,.npc .h:after{background:var(--ink)}
+.npc .b{box-shadow:0 0 0 3px var(--ink)}
+.screen .sub{background:none;text-shadow:0 0 0 #000,-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000;font-size:clamp(20px,3.2vw,40px);font-weight:800;letter-spacing:.02em;bottom:6%;min-height:1.3em}
+.ov-code pre .k{color:var(--y)}.ov-code pre .v{color:#f6ecd6}.ov-code pre .c{color:#93806a}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+@media (max-width:860px){.quotes{grid-template-columns:1fr}}
+.quote{background:var(--bg-2);border:1px dashed var(--line-2);border-radius:20px;padding:22px;color:var(--tx-2);font-family:var(--serif);font-size:22px;line-height:1.2}
+.quote small{display:block;margin-top:12px;font-family:var(--display);font-size:12px;color:var(--mut)}
+.anchor{margin-top:6px;font-size:13px;color:var(--tx-2)}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="tl">
+  <a class="logo" href="#topo">Chronik<b>.</b></a>
+  <nav class="track" id="track" aria-label="Capítulos da página"><div class="rail"></div><div class="fill" id="fill"></div></nav>
+  <span class="tc" id="tc" aria-hidden="true">00:00 / 07:00</span>
+  <a class="btn sm" href="#planos" data-mag>Ver planos</a>
+</header>
+
+<main id="conteudo">
+<section class="wrap hero" id="topo" data-chapter="Início">
+  <div class="spot" id="spot" aria-hidden="true"></div>
+  <div class="dust" id="dust" aria-hidden="true"></div>
+  <div>
+    <p class="eyebrow" style="margin-bottom:18px">Doodle de História · o método do canal Chronik</p>
+    <h1 data-split>Todo vídeo bom de história começa com uma <span class="serif">pergunta.</span></h1>
+    <p class="lede">Aprenda a fazer vídeos de curiosidade histórica no estilo doodle, <b style="color:var(--tx)">do jeito que o Chronik faz</b>: pergunta que dá vontade de clicar, cenas no mesmo traço, voz que segura e montagem feita pelo Claude Code. Tudo só com o Claude (Claude Pro, US$ 20/mês); upgrades de voz e imagem são opcionais e ditos às claras.</p>
+    <div class="row">
+      <a class="btn" href="#estudio" data-mag>Montar um vídeo de teste <span class="ar">→</span></a>
+      <a class="btn ghost" href="#modulos">Ver as aulas</a>
+    </div>
+  </div>
+  <div class="hero-jun">
+    <div>
+      <div class="jun" id="junHero" role="button" tabindex="0" aria-label="Chronik. Clique para ele falar"><div class="say" aria-live="polite"></div><div class="hat"></div><div class="head"><i class="tope"></i><div class="eye l"><div class="pupil"></div></div><div class="eye r"><div class="pupil"></div></div></div><div class="scarf"></div><div class="body"></div></div>
+      <div class="floor"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="estudio" data-chapter="Estúdio" style="padding-top:40px">
+  <div class="wrap">
+    <div class="rv"><p class="eyebrow">01 — Estúdio</p>
+    <h2 style="margin-top:14px;max-width:900px">Monte a prévia de um vídeo <span class="serif" style="color:var(--y)">no estilo do canal.</span></h2><p style="color:var(--tx-2);margin-top:16px;max-width:640px">Escolha a época e o tema. A pergunta aparece, e você passa pelas 4 etapas: roteiro, cenas, voz e montagem. No fim, aperta o play.</p></div>
+
+    <div class="studio rv d1">
+      <div class="panel" role="group" aria-label="Montar vídeo de teste">
+        <div class="step">
+          <h3><em>A</em>Época e tema</h3>
+          <div class="opts">
+            <span class="opt"><input type="radio" name="sent" id="s1" value="cavernas" checked><label for="s1">Pré-história<small>cavernas</small></label></span>
+            <span class="opt"><input type="radio" name="sent" id="s2" value="egito"><label for="s2">Egito<small>antigo</small></label></span>
+            <span class="opt"><input type="radio" name="sent" id="s3" value="roma"><label for="s3">Roma<small>império</small></label></span>
+            <span class="opt"><input type="radio" name="sent" id="s4" value="medieval"><label for="s4">Idade Média<small>castelos e vilas</small></label></span>
+          </div>
+          <div class="opts" style="grid-template-columns:1fr 1fr 1fr;margin-top:8px">
+            <span class="opt"><input type="radio" name="lugar" id="l1" value="higiene" checked><label for="l1">Higiene</label></span>
+            <span class="opt"><input type="radio" name="lugar" id="l2" value="comida"><label for="l2">Comida</label></span>
+            <span class="opt"><input type="radio" name="lugar" id="l3" value="noite"><label for="l3">Noite</label></span>
+          </div>
+          <div class="prem-box" style="margin-top:10px"><p id="premise" aria-live="polite"></p></div>
+          <div class="prem-actions"><button class="btn ghost sm" id="outra">Outra pergunta ↻</button></div>
+        </div>
+        <div class="step">
+          <h3><em>B</em>As 4 etapas, com o prompt de cada uma</h3>
+          <div class="steps" role="tablist" aria-label="Etapas" id="stepTabs"></div>
+          <div class="prompt">
+            <div class="prompt-h"><span id="promptWhere">Claude · chat</span><button class="btn ghost sm" id="copiar">Copiar prompt</button></div>
+            <pre id="promptTxt" tabindex="0" aria-label="Prompt da etapa"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="player" id="player">
+        <div class="screen" id="screen">
+          <div class="bgsc" id="bgsc"></div>
+          <div class="dark"></div>
+          <div class="ov ov-doc" id="ovDoc"><div class="doc"><p class="doc-h">roteiro_video.txt</p><div id="docTxt"></div></div></div>
+          <div class="ov ov-code" id="ovCode"><pre id="codeTxt"></pre></div>
+          <div class="ov ov-wave" id="ovWave"><div class="wave" id="wave"></div><p class="wave-l" id="waveL"></p></div>
+          <span class="act-tag" id="actTag">Cena 1 · Gancho</span><span class="stage-tag" id="stageTag">Etapa 1 · Roteiro</span>
+          <div class="actors">
+            <div class="jun" id="junAct" aria-hidden="true"><div class="say"></div><div class="hat"></div><div class="head"><i class="tope"></i><div class="eye l"><div class="pupil"></div></div><div class="eye r"><div class="pupil"></div></div></div><div class="scarf"></div><div class="body"></div></div>
+            <div class="npc" id="npc" aria-hidden="true"><div class="h"></div><div class="b"></div></div>
+          </div>
+          <div class="hud" aria-hidden="true"><span class="g" id="hudG"></span><span id="hudT">trilha 0%</span></div>
+          <p class="sub" id="sub" aria-live="polite"></p>
+          <button class="bigplay" id="bigplay" aria-label="Assistir prévia"><span><svg width="30" height="30" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#000"/></svg></span></button>
+        </div>
+        <div class="controls">
+          <button class="pp" id="pp" aria-label="Play"><svg id="ppIco" width="18" height="18" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#000"/></svg></button>
+          <div class="scrub" id="scrub">
+            <svg viewBox="0 0 1000 56" preserveAspectRatio="none" aria-hidden="true">
+              <path class="base" id="cbase" d="M0 46 C 80 16, 150 14, 200 30 S 330 50, 400 34 S 560 8, 650 6 S 760 2, 800 4 S 930 40, 1000 44"/>
+              <path class="prog" id="cprog" d="M0 46 C 80 16, 150 14, 200 30 S 330 50, 400 34 S 560 8, 650 6 S 760 2, 800 4 S 930 40, 1000 44"/>
+            </svg>
+          </div>
+          <span class="tchip" id="tchip">0:00 / 0:30</span>
+        </div>
+        <div class="after">
+          <p><b>Os prompts são reais:</b> copie e teste no Claude agora. A tela é uma prévia ilustrativa do estilo (zoom lento, legenda de 2 palavras, trilha que abaixa com a voz). No curso você faz o seu de verdade.</p>
+          <a class="btn sm" href="#modulos" data-mag>Ver as aulas <span class="ar">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="diferente" data-chapter="Diferencial" style="padding-top:20px">
+  <div class="wrap">
+    <div class="rv"><p class="eyebrow">02 — Por que aqui é diferente</p>
+    <h2 style="margin-top:14px;max-width:900px">Desenho simples não espanta ninguém. <span class="serif" style="color:var(--y)">Voz ruim e pergunta fraca, sim.</span></h2>
+    <p style="color:var(--tx-2);margin-top:16px;max-width:620px">Muito curso de canal dark vende dinheiro. Aqui é só o processo de um estilo, do jeito que um canal real faz. Compare:</p></div>
+    <div class="cmp rv d1">
+      <div class="cmp-tabs" role="tablist" aria-label="Comparação" id="cmpTabs"></div>
+      <div class="cmp-body" id="cmpBody" role="tabpanel"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="modulos" data-chapter="Aulas" style="padding-top:20px">
+  <div class="wrap">
+    <div class="rv"><p class="eyebrow">03 — As aulas</p>
+    <h2 style="margin-top:14px;max-width:820px">Três aulas curtas. <span class="serif" style="color:var(--y)">Um vídeo publicado no fim.</span></h2>
+    <p style="color:var(--tx-2);margin-top:16px">Apresentadas pelo próprio Chronik. Sem enrolação: cada aula termina com uma parte do seu vídeo pronta.</p></div>
+    <div class="mods rv d1">
+      <ul class="mod-list" role="tablist" aria-label="Aulas" id="modList"></ul>
+      <div class="mod-view" id="modView" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pravoce" data-chapter="Pra você?" style="padding-top:20px">
+  <div class="wrap">
+    <div class="rv"><p class="eyebrow">04 — Sinceridade</p>
+    <h2 style="margin-top:14px;max-width:820px">É pra você? <span class="serif" style="color:var(--y)">Marca o que é verdade.</span></h2></div>
+    <div class="fit rv d1">
+      <div class="fit-q" id="fitQ">
+        <p class="grp">Sobre você</p>
+        <label><input type="checkbox" data-w="1"> Quero fazer vídeo sem mostrar o rosto</label>
+        <label><input type="checkbox" data-w="1"> Adoro curiosidade de história e vivo pensando “como era isso antigamente?”</label>
+        <label><input type="checkbox" data-w="1"> Tenho um computador e umas horas por semana</label>
+        <label><input type="checkbox" data-w="1"> Topo usar IA e conferir os fatos antes de publicar</label>
+        <label><input type="checkbox" data-w="1"> Topo que o primeiro vídeo saia imperfeito</label>
+        <p class="grp">Seja sincero</p>
+        <label class="neg"><input type="checkbox" data-w="-2"> Quero um botão que faz e posta o vídeo sozinho</label>
+        <label class="neg"><input type="checkbox" data-w="-2"> Quero garantia de views ou de monetização</label>
+      </div>
+      <div class="fit-res" aria-live="polite">
+        <div class="jun" id="junFit" aria-hidden="true"><div class="say"></div><div class="hat"></div><div class="head"><i class="tope"></i><div class="eye l"><div class="pupil"></div></div><div class="eye r"><div class="pupil"></div></div></div><div class="scarf"></div><div class="body"></div></div>
+        <div class="meter"><i id="fitBar"></i></div>
+        <h3 id="fitH">Marca aí do lado</h3>
+        <p id="fitP">O Chronik vai te dizer, com sinceridade, se o curso combina com você.</p>
+        <a class="btn" href="#planos" id="fitCta" data-mag style="display:none">Ver os planos <span class="ar">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="kit" data-chapter="O kit" style="padding-top:20px">
+  <div class="wrap">
+    <div class="rv"><p class="eyebrow">05 — O kit que vem junto</p>
+    <h2 style="margin-top:14px;max-width:820px">O que fez a prévia, <span class="serif" style="color:var(--y)">só que completo.</span></h2>
+    <p style="color:var(--tx-2);margin-top:16px">Toque em cada peça pra abrir.</p></div>
+    <div class="kit" id="kitGrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="planos" data-chapter="Planos">
+  <div class="wrap">
+    <div class="rv"><p class="eyebrow">06 — Sua vez</p>
+    <h2 style="margin-top:14px">Onde você está <span class="serif" style="color:var(--y)">hoje?</span></h2></div>
+    <div class="who rv d1" role="group" aria-label="Escolha seu momento">
+      <button aria-pressed="true" data-who="zero">Nunca fiz vídeo</button>
+      <button aria-pressed="false" data-who="canal">Já tenho canal</button>
+      <button aria-pressed="false" data-who="escala">Só quero os prompts</button>
+    </div>
+    <div class="plans">
+      <article class="plan rv d1" data-plan="basico">
+        <span class="badge">Ideal pra você</span>
+        <h3>Kit de Prompts</h3><p class="why" data-why></p>
+        <div class="price"><span class="cu">R$</span><span class="v">19</span><span class="c">,00</span></div>
+        <ul><li>Bloco de estilo doodle pronto</li><li>Prompts de pergunta, roteiro, cena e thumb</li><li>Pedido de montagem pro Claude Code + checklist de publicação</li><li class="no">As 3 aulas em vídeo com o Chronik</li><li class="no">Passo a passo da montagem (Ken Burns, legenda, ducking)</li></ul>
+        <a class="btn ghost" href="https://pay.kiwify.com.br/SEU-LINK-CHRONIK" data-mag>Quero o Kit <span class="ar">→</span></a>
+      </article>
+      <article class="plan rv d2" data-plan="completo">
+        <span class="badge">Ideal pra você</span>
+        <h3>Doodle de História</h3><p class="why" data-why></p>
+        <div class="price"><span class="cu">R$</span><span class="v">37</span><span class="c">,00</span></div>
+        <ul><li>Tudo do Kit de Prompts</li><li>As 3 aulas em vídeo, da pergunta ao vídeo publicado</li><li>Ferramentas e custos reais, sem letra miúda</li><li>Como manter o mesmo traço e o mesmo mascote em todas as cenas</li><li>Montagem pelo Claude Code com FFmpeg: Ken Burns, legenda de 2 palavras, ducking</li><li>Acesso vitalício e atualizações</li></ul>
+        <a class="btn" href="https://pay.kiwify.com.br/SEU-LINK-CHRONIK" data-mag>Quero o curso <span class="ar">→</span></a>
+        <p class="anchor">O único custo obrigatório do método é o Claude Pro (US$ 20/mês). Voz e imagens melhores são upgrade opcional.</p>
+        <p class="mini" style="color:var(--mut);font-size:13px;margin-top:10px;text-align:center">Pagamento único · Pix libera na hora</p>
+      </article>
+    </div>
+    <label class="bump rv">
+      <input type="checkbox" id="bump">
+      <span><b>+ Pack 50 perguntas-título de história</b><small>50 perguntas no formato que o canal usa, separadas por época, pra você nunca travar no tema. Opcional, marca no checkout.</small></span>
+      <span class="bp">+ R$ 9,90</span>
+    </label>
+    <p class="total" id="total" aria-live="polite"></p>
+    <p class="guar rv"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#ffc430" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>7 dias de garantia. Não curtiu? Pede o reembolso pela Kiwify e recebe 100% de volta.</p>
+  </div>
+</section>
+
+<section class="sec faq" id="faq" data-chapter="Dúvidas" style="padding-top:20px">
+  <div class="wrap split">
+    <div class="rv"><p class="eyebrow">07 — Dúvidas</p><h2 style="margin-top:14px">Antes de <span class="serif" style="color:var(--y)">começar.</span></h2></div>
+    <div class="rv d1">
+      <details><summary>Vou ganhar dinheiro com isso? <i aria-hidden="true"></i></summary><p>Não prometemos. O curso ensina a fazer o vídeo nesse estilo. Views e monetização dependem de tema, constância e de coisas que nenhum curso controla.</p></details>
+      <details><summary>Quanto vou gastar com ferramentas? <i aria-hidden="true"></i></summary><p>A base do método é só o Claude Pro (US$ 20 por mês): o Claude escreve e o Claude Code monta o vídeo com o FFmpeg, que é grátis. Isso é a base. Quem quiser mais qualidade vai ter que investir um pouco mais: voz no ElevenLabs ou no DarkPlanner (o recomendado, é o que o canal usa) e cenas no Gemini ou no ChatGPT. Confira o preço atual no site de cada um.</p></details>
+      <details><summary>Dá pra pagar mais barato nas assinaturas? <i aria-hidden="true"></i></summary><p>Tem sites como a GGMax que vendem contas e assinaturas por menos. Se for usar, escolhe vendedor com boa reputação e muitas avaliações. Não é garantido e não temos ligação com o site; na aula 1 eu explico o que olhar antes de comprar.</p></details>
+      <details><summary>Preciso saber desenhar? <i aria-hidden="true"></i></summary><p>Não. O Claude desenha as cenas em SVG a partir de um bloco de estilo fixo (o traço sai mais simples; o doodle caprichado do canal vem do Gemini ou ChatGPT, opcional). A aula 2 mostra como manter o mesmo traço e o mesmo mascote.</p></details>
+      <details><summary>Preciso saber editar? <i aria-hidden="true"></i></summary><p>Não. Quem monta é o Claude Code: você descreve o vídeo em português e ele escreve e roda o script (zoom lento, legenda de 1–2 palavras pela transcrição, trilha com ducking). Você revisa e pede ajustes.</p></details>
+      <details><summary>Dá pra fazer só no celular? <i aria-hidden="true"></i></summary><p>Sendo sincero: o roteiro dá. A montagem e a thumb são feitas pelo Claude Code, que roda no computador.</p></details>
+      <details><summary>Posso copiar o mascote do Chronik? <i aria-hidden="true"></i></summary><p>Não. A aula ensina a criar o seu, com a sua cara. Copiar personagem de outro canal só te atrapalha.</p></details>
+      <details><summary>E se eu não gostar? <i aria-hidden="true"></i></summary><p>Você tem 7 dias de garantia. Pede o reembolso e recebe 100% de volta.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec final" id="final" data-chapter="Final">
+  <div class="wrap">
+    <div class="jun" id="junFinal" role="button" tabindex="0" aria-label="Chronik. Clique para ele falar"><div class="say" aria-live="polite"></div><div class="hat"></div><div class="head"><i class="tope"></i><div class="eye l"><div class="pupil"></div></div><div class="eye r"><div class="pupil"></div></div></div><div class="scarf"></div><div class="body"></div></div>
+    <h2 class="rv">Qual é a pergunta <span class="serif">do seu primeiro vídeo?</span></h2>
+    <div class="rv d1" style="margin-top:34px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+      <a class="btn" href="#planos" data-mag>Escolher meu plano <span class="ar">→</span></a>
+      <a class="btn ghost" href="#estudio">Montar outra prévia</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© Chronik. Produto digital entregue pela Kiwify. Sem promessa de ganhos.</span><a href="#topo">Voltar ao início ↑</a></div></footer>
+<div class="sticky" id="sticky"><a class="btn" href="#planos">Ver os planos a partir de R$ 19</a></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+"use strict";
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const HOVER = matchMedia("(hover:hover)").matches;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const toast = t => { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2000); };
+
+/* ===== Mascote Chronik ===== */
+function Mascote(el, lines = []) {
+  const say = $(".say", el), pupils = $$(".pupil", el); let i = 0, t;
+  const mood = m => { el.classList.remove("happy", "wow", "sus", "sad"); if (m) el.classList.add(m); };
+  const speak = (txt, m, ms = 2600) => { say.textContent = txt; say.classList.add("on"); mood(m); clearTimeout(t); t = setTimeout(() => { say.classList.remove("on"); mood(); }, ms); };
+  const look = (x, y) => pupils.forEach(p => { const r = p.parentElement.getBoundingClientRect(); const dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2), a = Math.atan2(dy, dx), d = Math.min(r.width * .22, Math.hypot(dx, dy) / 25); p.style.transform = `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px)`; });
+  const hop = () => { if (!RM) el.animate([{ transform: "translateY(0)" }, { transform: "translateY(-16px)" }, { transform: "translateY(0)" }], { duration: 420, easing: "ease-out" }); };
+  if (lines.length) {
+    const poke = () => { speak(lines[i++ % lines.length], "happy"); hop(); };
+    el.addEventListener("click", poke);
+    el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); poke(); } });
+  }
+  if (!RM) setInterval(() => { el.classList.add("blink"); setTimeout(() => el.classList.remove("blink"), 130); }, 3600 + Math.random() * 1800);
+  return { speak, look, mood, hop, el };
+}
+const jH = Mascote($("#junHero"), ["Oi, eu sou o Chronik 👋", "Eu sou feito de doodle.", "Bora montar um vídeo?", "Pergunta boa > desenho caro."]);
+const jF = Mascote($("#junFinal"), ["Qual é a sua pergunta? 🤔", "Te vejo no seu canal 👀", "Bora?"]);
+const jA = Mascote($("#junAct"));
+setTimeout(() => jH.speak("Psiu… monta um vídeo comigo 👇", "wow", 3200), 1300);
+
+/* ===== Hero: título, poeira, spotlight ===== */
+$$("[data-split]").forEach(h => {
+  const walk = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(w => { if (!w.trim()) return f.append(w); const o = document.createElement("span"); o.className = "w"; const s = document.createElement("span"); s.textContent = w; o.append(s); f.append(o); }); c.replaceWith(f); }
+    else walk(c);
+  });
+  walk(h); $$(".w>span", h).forEach((s, i) => s.style.transitionDelay = 80 + i * 70 + "ms");
+});
+requestAnimationFrame(() => setTimeout(() => document.body.classList.add("loaded"), 60));
+const dust = $("#dust");
+for (let i = 0; i < 40; i++) { const d = document.createElement("i"); d.style.left = Math.random() * 100 + "%"; d.style.top = Math.random() * 100 + "%"; d.dataset.z = (Math.random() * .8 + .2).toFixed(2); d.style.opacity = d.dataset.z * .4; dust.append(d); }
+const dots = $$("i", dust);
+
+let mx = innerWidth * .7, my = innerHeight * .45, raf = 0;
+addEventListener("pointermove", e => {
+  mx = e.clientX; my = e.clientY;
+  if (raf) return;
+  raf = requestAnimationFrame(() => {
+    raf = 0; jH.look(mx, my); jF.look(mx, my);
+    const s = $("#spot"), r = s.getBoundingClientRect(); s.style.setProperty("--mx", mx - r.left + "px"); s.style.setProperty("--my", my - r.top + "px");
+    if (!RM) { const ox = mx / innerWidth - .5, oy = my / innerHeight - .5; dots.forEach(d => d.style.transform = `translate(${-ox * d.dataset.z * 60}px,${-oy * d.dataset.z * 60}px)`); }
+  });
+}, { passive: true });
+
+/* ===== Nav timeline ===== */
+const chapters = $$("[data-chapter]"), track = $("#track"), fill = $("#fill");
+chapters.forEach(s => { const a = document.createElement("a"); a.className = "mk"; a.href = "#" + s.id; a.innerHTML = `<span>${s.dataset.chapter}</span>`; a.setAttribute("aria-label", "Ir para: " + s.dataset.chapter); track.append(a); });
+const marks = $$(".mk", track);
+const layout = () => { const H = document.documentElement.scrollHeight - innerHeight; chapters.forEach((s, i) => marks[i].style.left = Math.min(98, Math.max(1, (s.getBoundingClientRect().top + scrollY) / H * 100)) + "%"); };
+const onScroll = () => {
+  const y = scrollY, H = document.documentElement.scrollHeight - innerHeight, p = H ? y / H : 0;
+  fill.style.width = p * 100 + "%";
+  $$(".rv:not(.in)").forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * .92 && r.bottom > 0) el.classList.add("in"); });
+  const s = Math.round(p * 420); $("#tc").textContent = `${String(s / 60 | 0).padStart(2, "0")}:${String(s % 60).padStart(2, "0")} / 07:00`;
+  marks.forEach((m, i) => m.classList.toggle("on", chapters[i].getBoundingClientRect().top <= innerHeight * .4));
+  const pr = $("#planos").getBoundingClientRect();
+  $("#sticky").classList.toggle("on", y > innerHeight * .8 && !(pr.top < innerHeight && pr.bottom > 0));
+};
+addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true });
+addEventListener("resize", () => { layout(); onScroll(); });
+
+/* ===== Reveal ===== */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+$$(".rv").forEach(el => io.observe(el));
+
+/* ===== Botões: magnético + ripple ===== */
+function magnet(b) { if (RM || !HOVER) return; b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; }); b.addEventListener("pointerleave", () => b.style.transform = ""); }
+$$("[data-mag]").forEach(magnet);
+document.addEventListener("pointerdown", e => {
+  const b = e.target.closest(".btn,.pp"); if (!b || RM) return;
+  const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height), d = document.createElement("span");
+  d.className = "ripple"; d.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;
+  b.append(d); setTimeout(() => d.remove(), 650);
+});
+
+/* ===== ESTÚDIO: dados ===== */
+const PREM = {
+  cavernas: { higiene: ["Como os homens das cavernas cuidavam dos dentes?", "Como os homens das cavernas cortavam o cabelo?", "Os homens das cavernas tomavam banho?"],
+              comida: ["O que os homens das cavernas comiam no inverno?", "Como os homens das cavernas guardavam comida sem geladeira?", "Os homens das cavernas cozinhavam ou comiam tudo cru?"],
+              noite: ["Como os homens das cavernas dormiam?", "Do que os homens das cavernas tinham medo à noite?", "Como os homens das cavernas viam no escuro?"] },
+  egito: { higiene: ["Como os egípcios escovavam os dentes?", "Por que os egípcios raspavam a cabeça?", "Os egípcios usavam desodorante?"],
+           comida: ["O que um trabalhador das pirâmides comia no almoço?", "Por que os egípcios bebiam tanta cerveja?", "Os egípcios comiam doce?"],
+           noite: ["Como os egípcios dormiam sem travesseiro macio?", "O que os egípcios faziam depois que o sol se punha?", "Como os egípcios espantavam mosquito à noite?"] },
+  roma: { higiene: ["Como os romanos se limpavam sem papel higiênico?", "Como era um banho público romano?", "Os romanos lavavam roupa com o quê?"],
+          comida: ["O que os romanos comiam num banquete?", "Os romanos tinham comida de rua?", "Qual era o molho favorito dos romanos?"],
+          noite: ["Como era a noite numa cidade romana?", "Os romanos tinham trânsito de madrugada?", "Como os romanos iluminavam a casa?"] },
+  medieval: { higiene: ["As pessoas da Idade Média nunca tomavam banho?", "Como era o banheiro de um castelo?", "Como os medievais cuidavam dos dentes?"],
+              comida: ["O que um camponês medieval comia no dia a dia?", "Por que a comida medieval tinha tanto tempero?", "Na Idade Média se bebia mais cerveja que água?"],
+              noite: ["Na Idade Média as pessoas dormiam duas vezes por noite?", "Como era dormir num castelo?", "O que acontecia na vila depois do toque de recolher?"] }
+};
+// fala de cada bloco por época: [texto, humor do Chronik, posição do npc]
+const ROT = {
+  cavernas: [["Imagina viver sem nada do que você tem hoje.", "wow", 0], ["Sem loja, sem remédio, sem luz elétrica.", "sus", 1], ["Mas os ossos e as ferramentas contam muita coisa.", "happy", 1], ["E o que os arqueólogos acharam é bem mais esperto do que parece.", "wow", 2], ["No fim, eles se viravam muito melhor do que a gente imagina.", "happy", 1]],
+  egito: [["Imagina acordar no Egito, uns quatro mil anos atrás.", "wow", 0], ["O Nilo decidia quase tudo na sua vida.", "sus", 1], ["Os papiros e as tumbas guardaram as pistas.", "happy", 1], ["E algumas soluções deles a gente usa até hoje.", "wow", 2], ["A resposta está em coisas bem simples do dia a dia.", "happy", 1]],
+  roma: [["Imagina andar por Roma, dois mil anos atrás.", "wow", 0], ["Uma cidade enorme, barulhenta e lotada.", "sus", 1], ["Os escritores da época reclamavam de tudo, ainda bem.", "happy", 1], ["E o que eles contam é estranho até pra gente.", "wow", 2], ["Era tudo muito parecido com hoje… e muito diferente.", "happy", 1]],
+  medieval: [["Imagina viver numa vila, uns oitocentos anos atrás.", "wow", 0], ["Quase tudo girava em volta da igreja e do senhor da terra.", "sus", 1], ["Os registros da época derrubam vários mitos.", "happy", 1], ["E a verdade é bem menos nojenta do que contam por aí.", "wow", 2], ["A Idade Média era menos escura do que o nome sugere.", "happy", 1]]
+};
+const ACTS = ["Gancho", "Contexto", "Pistas", "Surpresa", "Resposta"];
+const SCN = {
+  cavernas: { w: "#e7cf9f", f: "#9a6b3f", props: [["6%", "22%", "30%", "52%", "#6b4a2e"], ["64%", "40%", "10%", "28%", "#ff8a3d"]], npc: "#a0764a" },
+  egito: { w: "#f2d58e", f: "#d4a45c", props: [["8%", "28%", "26%", "44%", "#e8b960"], ["70%", "18%", "8%", "54%", "#c9a46a"]], npc: "#5fa8b8" },
+  roma: { w: "#ecdcc0", f: "#b88d66", props: [["8%", "16%", "8%", "56%", "#f4ead6"], ["24%", "16%", "8%", "56%", "#f4ead6"], ["68%", "30%", "22%", "42%", "#c0573c"]], npc: "#c0573c" },
+  medieval: { w: "#d9ccb0", f: "#7d8a56", props: [["8%", "14%", "24%", "58%", "#9a9488"], ["66%", "30%", "20%", "42%", "#8a5a34"]], npc: "#6f7fa8" }
+};
+const sel = n => $(`input[name="${n}"]:checked`).value;
+let pi = 0;
+
+/* ===== ESTÚDIO: pergunta + cenário ===== */
+const premEl = $("#premise"); let typing;
+function premise() { const a = PREM[sel("sent")][sel("lugar")]; return a[pi % a.length]; }
+function typeTo(el, txt) { clearInterval(typing); if (RM) { el.textContent = txt; return; } let k = 0; typing = setInterval(() => { el.textContent = txt.slice(0, ++k); if (k >= txt.length) clearInterval(typing); }, 18); }
+function paintScene() {
+  const s = SCN[sel("sent")], bg = $("#bgsc");
+  bg.innerHTML = `<div class="wall" style="--w:${s.w}"></div><div class="floor" style="--f:${s.f}"></div><div class="sun"></div>` + s.props.map(([l, t, w, h, c]) => `<div class="prop" style="left:${l};top:${t};width:${w};height:${h};--p:${c}"></div>`).join("");
+  $("#npc").style.setProperty("--npc", s.npc);
+}
+const EPOCA = { cavernas: "pré-história", egito: "Egito antigo", roma: "Roma antiga", medieval: "Idade Média" };
+const STEPS = [
+  { n: "Roteiro", where: "Claude · chat", p: P => `Você é roteirista de um canal brasileiro de curiosidades de história.
+
+Escreva o roteiro de um vídeo de 10 a 12 minutos respondendo:
+<mark>"${P}"</mark>
+
+Regras:
+- Português do Brasil, tom de conversa, frases curtas.
+- Gancho nos primeiros 10 segundos, sem "olá, pessoal".
+- Uma ideia por bloco. Divida em 22 blocos numerados.
+- O final responde de verdade a pergunta do título.
+- Marque com [CONFERIR] todo número, data ou nome.
+Época: ${EPOCA[sel("sent")]}.` },
+  { n: "Cenas", where: "Claude (SVG) · ou Gemini/ChatGPT", p: P => `ESTILO (cole igual em toda cena):
+Ilustração 2D estilo doodle explicativo, contorno preto grosso,
+cores chapadas, sem gradiente, fundo simples. 16:9. Sem texto.
+Mascote: o mesmo personagem (mascote.svg), mesmo design sempre.
+
+CENA (só isso muda):
+<mark>Bloco 1 de "${P}"</mark> — cenário de ${EPOCA[sel("sent")]},
+o mascote observa de lado, curioso.` },
+  { n: "Voz", where: "Claude · depois TTS", p: P => `Antes de gerar a voz, peça ao Claude:
+
+Reescreva este roteiro para ser NARRADO em voz alta:
+- números e datas por extenso;
+- sem parênteses, siglas ou abreviações;
+- frases curtas, uma pausa (…) antes de cada surpresa.
+
+Base: voz grátis gerada pelo Claude Code. Upgrade: ElevenLabs ou DarkPlanner (voz "Mário", a do canal).
+Ouça tudo e refaça só os trechos com pronúncia errada.` },
+  { n: "Montagem", where: "Claude Code · pedido", p: P => `Monte o vídeo com FFmpeg: 16:9, 1920x1080, 30 fps.
+1. voz.mp3 é a régua de tempo.
+2. Cada cena entra quando a voz fala dela.
+3. Ken Burns: zoom 100% → 110%, bem devagar.
+4. Legenda: transcreva a voz com tempos, 1 ou 2 palavras, caixa alta, perto da base.
+5. Trilha livre de direitos com ducking (abaixa quando a voz entra).
+6. Thumb: componha mascote grande + cena + 2 palavras.
+Título: <mark>${P}</mark>` }
+];
+let step = 0;
+const stepTabs = $("#stepTabs");
+STEPS.forEach((st, i) => { const b = document.createElement("button"); b.setAttribute("role", "tab"); b.innerHTML = `<b>${i + 1}</b>${st.n}`; b.addEventListener("click", () => setStep(i)); stepTabs.append(b); });
+stepTabs.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); setStep((step + 1) % 4, true); } if (e.key === "ArrowLeft") { e.preventDefault(); setStep((step + 3) % 4, true); } });
+function promptText() { return STEPS[step].p(premise()); }
+function renderPrompt() { $("#promptTxt").innerHTML = promptText(); $("#promptWhere").textContent = STEPS[step].where; }
+let waveT;
+function setStep(i, focus) {
+  step = i; const P = premise(), rot = ROT[sel("sent")];
+  $$("button", stepTabs).forEach((b, k) => { b.setAttribute("aria-selected", k === i); b.tabIndex = k === i ? 0 : -1; b.classList.toggle("done", k < i); if (k === i && focus) b.focus(); });
+  renderPrompt();
+  $("#stageTag").textContent = `Etapa ${i + 1} · ${STEPS[i].n}`;
+  ["#ovDoc", "#ovCode", "#ovWave"].forEach(id => $(id).classList.remove("on"));
+  $("#player").classList.toggle("mode-play", i === 3); $("#player").classList.toggle("mode-code", i === 1);
+  clearInterval(waveT);
+  if (i !== 3 && player.playing) player.pause();
+  if (i === 0) {
+    $("#docTxt").innerHTML = `<p><b># ${P}</b></p>` + rot.map(([t], k) => `<p style="animation-delay:${.15 + k * .25}s"><b>[BLOCO ${k + 1} | ${ACTS[k]}]</b> ${t}</p>`).join("") + `<p style="animation-delay:1.6s;color:var(--mut)">… + 17 blocos até a resposta final</p>`;
+    $("#ovDoc").classList.add("on");
+  }
+  if (i === 1) {
+    $("#codeTxt").innerHTML = `<span class="c"># estilo_doodle.txt</span>
+<span class="k">ESTILO</span> <span class="c">(igual em toda cena)</span>
+<span class="v">doodle 2D, contorno preto grosso,</span>
+<span class="v">cores chapadas, sem gradiente,</span>
+<span class="v">fundo simples, sem texto, 16:9</span>
+<span class="k">MASCOTE</span>
+<span class="v">o da imagem anexa, mesmo design</span>
+<span class="k">CENA</span> <span class="c">(só isso muda)</span>
+<span class="v">${EPOCA[sel("sent")]}: ${rot[0][0]}</span>`;
+    $("#ovCode").classList.add("on"); jA.mood(); jA.hop();
+  }
+  if (i === 2) {
+    const w = $("#wave"); if (!w.children.length) for (let k = 0; k < 48; k++) w.append(document.createElement("i"));
+    let k = 0; const lines = rot.map(([t], j) => (j === 0 ? P + " " : "") + t);
+    $("#waveL").textContent = lines[0];
+    $("#ovWave").classList.add("on");
+    if (!RM) waveT = setInterval(() => { $$("i", w).forEach(b => b.style.height = (10 + Math.random() * 90) + "%"); if (++k % 22 === 0) $("#waveL").textContent = lines[(k / 22) % lines.length]; }, 120);
+  }
+}
+function refresh(resetIdx) { if (resetIdx) pi = 0; typeTo(premEl, premise()); paintScene(); player.reset(); setStep(step); }
+$$('input[name="sent"],input[name="lugar"]').forEach(r => r.addEventListener("change", () => refresh(true)));
+$("#outra").addEventListener("click", () => { pi++; refresh(false); });
+$("#copiar").addEventListener("click", async () => {
+  const t = $("#promptTxt").textContent;
+  try { await navigator.clipboard.writeText(t); } catch { const a = document.createElement("textarea"); a.value = t; document.body.append(a); a.select(); document.execCommand("copy"); a.remove(); }
+  toast(`Prompt da etapa ${step + 1} copiado ✓`);
+});
+
+/* ===== ESTÚDIO: player ===== */
+const player = (() => {
+  const DUR = 30000, ACT = DUR / 5, screen = $("#screen"), sub = $("#sub"), prog = $("#cprog"), base = $("#cbase"), L = base.getTotalLength();
+  const scrub = $("#scrub"), npc = $("#npc");
+  prog.style.strokeDasharray = L; prog.style.strokeDashoffset = L;
+  const TENS = [.6, .22, .22, .22, .22]; let curLine = "";
+  const dotEls = ACTS.map((name, i) => {
+    const b = document.createElement("button"); b.className = "dot"; b.style.left = (i * 20 + 10) + "%";
+    b.innerHTML = `<i></i><span>${name}</span>`; b.setAttribute("aria-label", `Ir para cena ${i + 1}: ${name}`);
+    b.addEventListener("click", e => { e.stopPropagation(); seek(i * ACT + 1); if (!playing) render(true); });
+    scrub.append(b); return b;
+  });
+  let t = 0, playing = false, last = 0, actNow = -1, rafId;
+  function render(force) {
+    const p = t / DUR, a = Math.min(4, Math.floor(t / ACT));
+    prog.style.strokeDashoffset = L * (1 - p);
+    $("#tchip").textContent = `0:${String(Math.floor(t / 1000)).padStart(2, "0")} / 0:30`;
+    dotEls.forEach((d, i) => d.classList.toggle("on", i <= a && t > 0));
+    { const ws = curLine.split(/\s+/).filter(Boolean), pa = (t - a * ACT) / ACT, k = Math.min(ws.length - 1, Math.floor(pa * ws.length / 2) * 2);
+      if (a === actNow) sub.textContent = ws.slice(Math.max(0, k), k + 2).join(" ").toUpperCase();
+      $("#bgsc").style.transform = `scale(${1 + pa * .1}) translateX(${(a % 2 ? -1 : 1) * pa * 2}%)`; }
+    if (a !== actNow || force) {
+      actNow = a;
+      const [txt, mood, pos] = ROT[sel("sent")][a];
+      curLine = a === 0 ? premise() + " " + txt : txt;
+      $("#actTag").textContent = `Cena ${a + 1} · ${ACTS[a]}`;
+      jA.mood(mood); if (a === 3 || a === 1) jA.hop();
+      screen.classList.toggle("reveal", false);
+      npc.style.transform = pos === 0 ? "translateX(60%) scale(.9)" : pos === 2 ? "translateX(-40%) scale(1.08)" : "none";
+      npc.style.opacity = pos === 0 ? .35 : 1;
+      $("#junAct").style.transform = a === 3 ? "scale(1.12)" : a === 2 ? "translateX(-10%)" : "none";
+      const v = Math.round(TENS[a] * 100); const h = $("#hudG");
+      h.style.setProperty("--hv", v + "%"); h.style.setProperty("--hc", a === 0 ? "#e0463a" : "#ffc430");
+      $("#hudT").textContent = a === 0 ? `trilha ${v}% · entrada` : `trilha ${v}% · voz falando (ducking)`;
+    }
+  }
+  function loop(now) { if (!playing) return; t = Math.min(DUR, t + (now - last)); last = now; render(); if (t >= DUR) { pause(); end(); return; } rafId = requestAnimationFrame(loop); }
+  function play() { if (t >= DUR) t = 0, actNow = -1; playing = true; last = performance.now(); $("#bigplay").classList.add("hide"); setIcon(); rafId = requestAnimationFrame(loop); }
+  function pause() { playing = false; cancelAnimationFrame(rafId); setIcon(); }
+  function seek(ms) { t = Math.max(0, Math.min(DUR - 1, ms)); actNow = -1; last = performance.now(); $("#bigplay").classList.add("hide"); render(true); }
+  function reset() { pause(); t = 0; actNow = -1; prog.style.strokeDashoffset = L; dotEls.forEach(d => d.classList.remove("on")); $("#bigplay").classList.remove("hide"); screen.classList.remove("reveal"); sub.textContent = ""; curLine = ""; $("#bgsc").style.transform = ""; $("#actTag").textContent = "Cena 1 · Gancho"; $("#tchip").textContent = "0:00 / 0:30"; $("#hudG").style.setProperty("--hv", "0%"); $("#hudT").textContent = "trilha 0%"; jA.mood(); npc.style.transform = ""; npc.style.opacity = 1; }
+  function end() { toast("Esse é o estilo. No curso você faz o seu de verdade."); jH.speak("4 etapas, 1 pergunta. Bora?", "happy", 3000); }
+  function setIcon() { $("#pp").setAttribute("aria-label", playing ? "Pausar" : "Play"); $("#ppIco").innerHTML = playing ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="#000"/>' : '<path d="M8 5v14l11-7z" fill="#000"/>'; }
+  $("#pp").addEventListener("click", () => playing ? pause() : play());
+  $("#bigplay").addEventListener("click", play);
+  scrub.addEventListener("click", e => { const r = scrub.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * DUR); if (!playing) render(true); });
+  $("#player").addEventListener("keydown", e => {
+    if (e.target.closest("input")) return;
+    if (e.key === " " || e.key === "k") { e.preventDefault(); playing ? pause() : play(); }
+    if (e.key === "ArrowRight") { e.preventDefault(); seek(t + ACT); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); seek(t - ACT); }
+  });
+  $("#player").tabIndex = -1;
+  // pausa quando sai da tela
+  new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting && playing) pause(); }), { threshold: .2 }).observe($("#player"));
+  return { reset, play, pause, get playing() { return playing; }, get t() { return t; } };
+})();
+window.__player = player;
+refresh(true);
+
+/* ===== KIT: cards ===== */
+const KIT = [
+  ["w", "1", "Bloco de estilo doodle", ["Cola igual em toda cena", "Traço, cores e regras do canal", "Versão pra mascote e pra cena"]],
+  ["", "22", "Cenas por vídeo", ["Como dividir o roteiro em blocos", "Cena longa: 10 a 30 s", "Nomes e pastas pra não se perder"]],
+  ["", "4", "Prompts-chave", ["Perguntas-título", "Roteiro em 22 blocos", "Cena e thumb sem texto"]],
+  ["", "1", "Checklist de montagem", ["Ken Burns 100% → 110%", "Legenda de 1–2 palavras", "Ducking da trilha"]],
+  ["", "2", "Palavras na thumb", ["Mascote grande à esquerda", "Branca + amarela, contorno preto", "Texto fora da IA"]]
+];
+KIT.forEach(([w, big, h, items], i) => {
+  const d = document.createElement("div"); d.className = `c3 rv d${i % 3 + 1}` + (w ? " w" : "");
+  d.innerHTML = `<button aria-pressed="false" aria-label="${h}: abrir"><div class="face f"><span class="hint">↻ toque pra abrir</span><div><div class="big">${big}</div><h3>${h}</h3></div></div><div class="face b"><h3>${h}</h3><ul>${items.map(x => `<li>${x}</li>`).join("")}</ul><span class="hint">↻ toque pra voltar</span></div></button>`;
+  const b = $("button", d), f = $(".face.f", d);
+  b.addEventListener("click", () => { const on = d.classList.toggle("flip"); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", h + (on ? ": fechar" : ": abrir")); d.style.transform = ""; });
+  if (!RM && HOVER) {
+    d.addEventListener("pointermove", e => { const r = d.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; f.style.setProperty("--gx", x * 100 + "%"); f.style.setProperty("--gy", y * 100 + "%"); if (!d.classList.contains("flip")) d.style.transform = `perspective(900px) rotateX(${(.5 - y) * 8}deg) rotateY(${(x - .5) * 10}deg)`; });
+    d.addEventListener("pointerleave", () => d.style.transform = "");
+  }
+  $("#kitGrid").append(d); io.observe(d);
+});
+
+/* ===== PLANOS: perfil ===== */
+const WHY = {
+  zero: { rec: "completo", basico: "Os prompts ajudam, mas sem as aulas você vai ter que descobrir sozinho como juntar tudo.", completo: "As 3 aulas te levam da pergunta ao vídeo publicado, na ordem certa." },
+  canal: { rec: "completo", basico: "Se você já edita bem, os prompts e o bloco de estilo podem bastar.", completo: "Vale se você quer o processo inteiro do estilo, do roteiro à thumb." },
+  escala: { rec: "basico", basico: "Bloco de estilo, prompts e checklists. Direto ao ponto.", completo: "Se um dia quiser ver o passo a passo em vídeo, ele está aqui." }
+};
+function setWho(k) {
+  $$(".who button").forEach(b => b.setAttribute("aria-pressed", b.dataset.who === k));
+  $$(".plan").forEach(p => { const rec = WHY[k].rec === p.dataset.plan; p.classList.toggle("rec", rec); p.classList.toggle("dim", !rec); const w = $("[data-why]", p); w.style.opacity = 0; setTimeout(() => { w.textContent = WHY[k][p.dataset.plan]; w.style.opacity = 1; }, RM ? 0 : 160); });
+  try { localStorage.setItem("chronik-who", k); } catch {}
+  document.dispatchEvent(new Event("who"));
+}
+$$(".who button").forEach(b => b.addEventListener("click", () => setWho(b.dataset.who)));
+let saved = "zero"; try { saved = localStorage.getItem("chronik-who") || "zero"; } catch {}
+setWho(WHY[saved] ? saved : "zero");
+
+
+/* ===== DIFERENCIAL ===== */
+const CMP = [
+  ["Promessa", "Dinheiro no YouTube", "Vende monetização, dólar e “vídeos milionários”. O vídeo em si fica pra depois.", "Só o processo", "Ensina a fazer o vídeo nesse estilo. Views e dinheiro ninguém garante, e a gente fala isso na primeira aula."],
+  ["Ferramentas", "Custo escondido", "Descobre no meio do curso que precisa de três assinaturas.", "Custo dito às claras", "Base só com Claude Pro (US$ 20/mês) + FFmpeg grátis. Upgrade opcional: voz ElevenLabs/DarkPlanner, cenas Gemini/ChatGPT."],
+  ["Estilo", "Imagem solta de IA", "Cada cena sai de um jeito. Parece colagem, e o público percebe.", "Mesmo traço sempre", "Bloco de estilo fixo + mascote anexado em todo pedido. As 22 cenas parecem do mesmo caderno."],
+  ["Voz", "Dublagem robótica", "Voz automática que cansa no primeiro minuto.", "A voz carrega o vídeo", "Texto escrito pra ser ouvido, voz animada e constante, trecho ruim refeito."],
+  ["Tamanho", "40 horas de aula", "Você assiste metade e não faz nenhum vídeo.", "3 aulas curtas", "Cada aula termina com uma parte do vídeo pronta. No fim, ele está publicado."]
+];
+const cTabs = $("#cmpTabs"), cBody = $("#cmpBody");
+function showCmp(i, focus) {
+  $$("button", cTabs).forEach((b, k) => { b.setAttribute("aria-selected", k === i); b.tabIndex = k === i ? 0 : -1; if (k === i && focus) b.focus(); });
+  const [, th, tp, uh, up] = CMP[i];
+  cBody.innerHTML = `<div class="cmp-col them cmp-anim"><p class="lab">O que se vende por aí</p><h3>${th}</h3><p>${tp}</p></div><div class="cmp-col us cmp-anim"><p class="lab">No Doodle de História</p><h3>${uh}</h3><p>${up}</p></div>`;
+}
+CMP.forEach(([t], i) => { const b = document.createElement("button"); b.setAttribute("role", "tab"); b.textContent = t; b.addEventListener("click", () => showCmp(i)); cTabs.append(b); });
+cTabs.addEventListener("keydown", e => { const bs = $$("button", cTabs), i = bs.findIndex(b => b.getAttribute("aria-selected") === "true"); if (e.key === "ArrowRight") { e.preventDefault(); showCmp((i + 1) % bs.length, true); } if (e.key === "ArrowLeft") { e.preventDefault(); showCmp((i - 1 + bs.length) % bs.length, true); } });
+showCmp(0);
+
+/* ===== MÓDULOS ===== */
+const MODS = [
+  ["O estilo, as ferramentas e o roteiro", "Por que o doodle funciona, o método só com Claude e o que é upgrade opcional, e como transformar uma pergunta curiosa num roteiro de 22 blocos.", [["As 4 etapas do vídeo", "~1 min"], ["Ferramentas e custos reais", "~1 min"], ["Pergunta, roteiro e checagem de fatos", "~2 min"]], "Seu roteiro em blocos"],
+  ["Cenas doodle e narração", "O bloco de estilo, o seu mascote, como corrigir os erros da IA, e uma voz que segura o vídeo.", [["As 4 regras do doodle", "~1 min"], ["Mascote próprio e cenas de teste", "~1,5 min"], ["Voz: texto pra ouvir", "~1,5 min"]], "Cenas + narração em MP3"],
+  ["Montagem, thumb e publicar", "Ken Burns, legenda de 1–2 palavras, trilha com ducking, a thumb do canal e os números que importam.", [["Montagem pelo Claude Code", "~2 min"], ["Thumb de 2 palavras", "~1 min"], ["Publicar e ler os números", "~1 min"]], "Seu primeiro vídeo no ar"]
+];
+const mList = $("#modList"), mView = $("#modView");
+function showMod(i, focus) {
+  $$("button", mList).forEach((b, k) => { b.setAttribute("aria-selected", k === i); b.tabIndex = k === i ? 0 : -1; if (k === i && focus) b.focus(); });
+  const [h, p, aulas, entrega] = MODS[i];
+  mView.innerHTML = `<div class="mod-anim"><span class="num" aria-hidden="true">0${i + 1}</span><p class="eyebrow">Aula ${i + 1} de ${MODS.length}</p><h3>${h}</h3><p>${p}</p>
+  <ul>${aulas.map(([a, d]) => `<li>${a}<b>${d}</b></li>`).join("")}</ul>
+  <div class="mod-meta"><span>${aulas.length} partes</span><span>Você termina com: <b style="color:var(--y)">${entrega}</b></span></div>
+  <div class="prog-mods"><i style="width:${(i + 1) / MODS.length * 100}%"></i></div>
+  <div class="mod-nav"><button class="btn ghost sm" data-m="-1" ${i === 0 ? "disabled style='opacity:.35'" : ""}>← Anterior</button><button class="btn sm" data-m="1">${i === MODS.length - 1 ? "Ver os planos →" : "Próxima aula →"}</button></div></div>`;
+  $$("[data-m]", mView).forEach(b => b.addEventListener("click", () => { const n = i + +b.dataset.m; if (n >= MODS.length) { $("#planos").scrollIntoView({ behavior: RM ? "auto" : "smooth" }); return; } if (n >= 0) showMod(n); }));
+}
+MODS.forEach(([h], i) => { const li = document.createElement("li"), b = document.createElement("button"); b.setAttribute("role", "tab"); b.innerHTML = `<span>0${i + 1}</span>${h}`; b.addEventListener("click", () => showMod(i)); li.append(b); mList.append(li); });
+mList.addEventListener("keydown", e => { const i = $$("button", mList).findIndex(b => b.getAttribute("aria-selected") === "true"); if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); showMod((i + 1) % MODS.length, true); } if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); showMod((i - 1 + MODS.length) % MODS.length, true); } });
+showMod(0);
+
+/* ===== PRA VOCÊ ===== */
+const jFit = Mascote($("#junFit"));
+function fit() {
+  const boxes = $$("#fitQ input"); let pos = 0, neg = 0, any = false;
+  boxes.forEach(b => { if (b.checked) { any = true; +b.dataset.w > 0 ? pos++ : neg++; } });
+  const bar = $("#fitBar"), H = $("#fitH"), P = $("#fitP"), cta = $("#fitCta");
+  const pct = Math.max(0, Math.min(100, pos * 25 - neg * 30));
+  bar.style.width = (any ? Math.max(pct, 6) : 0) + "%"; bar.style.background = neg ? "var(--neon)" : "var(--y)";
+  if (!any) { H.textContent = "Marca aí do lado"; P.textContent = "O Chronik vai te dizer, com sinceridade, se o curso combina com você."; cta.style.display = "none"; jFit.mood(); return; }
+  if (neg) { H.textContent = "Talvez não seja agora"; P.textContent = "Aqui ninguém promete botão mágico nem views garantidas. Fazer vídeo dá trabalho. Se você topar isso, desmarca e vamos juntos."; cta.style.display = "none"; jFit.mood("sad"); jFit.speak("Sinceridade acima de tudo.", "sad"); return; }
+  if (pos >= 3) { H.textContent = "Combina muito com você"; P.textContent = "Você tem o que mais importa: curiosidade e um tempinho por semana. O resto as aulas mostram."; cta.style.display = ""; jFit.speak("Bora criar junto!", "happy"); }
+  else { H.textContent = "Tá no caminho"; P.textContent = "Já dá pra começar. Marca o que mais for verdade pra ver se combina de vez."; cta.style.display = "none"; jFit.mood("sus"); }
+}
+$$("#fitQ input").forEach(b => b.addEventListener("change", fit));
+addEventListener("pointermove", e => jFit.look(e.clientX, e.clientY), { passive: true });
+
+/* ===== order bump total ===== */
+function total() {
+  const plan = ($(".plan.rec") || {}).dataset?.plan || "completo", base = plan === "completo" ? 37 : 19, b = $("#bump").checked;
+  $("#total").innerHTML = `Plano recomendado: <b>${plan === "completo" ? "Doodle de História" : "Kit de Prompts"}</b>${b ? " + Pack 50 perguntas" : ""} = <b>R$ ${(base + (b ? 9.9 : 0)).toFixed(2).replace(".", ",")}</b>`;
+}
+$("#bump").addEventListener("change", total);
+document.addEventListener("who", total);
+total();
+
+/* ===== âncoras ===== */
+$$('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+  const t = document.getElementById(a.getAttribute("href").slice(1)); if (!t) return;
+  e.preventDefault(); t.scrollIntoView({ behavior: RM ? "auto" : "smooth" }); t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true });
+}));
+
+addEventListener("load", () => { layout(); onScroll(); });
+layout(); onScroll();
+})();
+</script>
+</body>
+</html>
